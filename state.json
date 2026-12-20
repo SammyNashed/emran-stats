@@ -5,65 +5,116 @@
    "count": 50,
    "retired": 0,
    "tag": "v2.3.7",
-   "date": "2026-12-11T13:40:40Z"
+   "date": "2026-12-11T13:40:40Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.6/Emran-2.3.6-fdroid.apk": {
    "id": 865343113,
    "count": 1,
    "retired": 0,
    "tag": "v2.3.6",
-   "date": "2026-12-11T12:39:59Z"
+   "date": "2026-12-11T12:39:59Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.4/Emran-2.3.4-fdroid.apk": {
    "id": 724958212,
    "count": 143,
    "retired": 0,
    "tag": "v2.3.4",
-   "date": "2026-11-08T19:28:20Z"
+   "date": "2026-11-08T19:28:20Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.3/Emran-2.3.3-fdroid.apk": {
    "id": 722006794,
    "count": 16,
    "retired": 0,
    "tag": "v2.3.3",
-   "date": "2026-11-07T21:36:31Z"
+   "date": "2026-11-07T21:36:31Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.0/Emran-2.3.0-arm64.apk": {
    "id": 649867326,
    "count": 88,
    "retired": 0,
    "tag": "v2.3.0",
-   "date": "2026-10-17T07:34:33Z"
+   "date": "2026-10-17T07:34:33Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.0/Emran-2.3.0-fdroid.apk": {
    "id": 649972338,
    "count": 34,
    "retired": 0,
    "tag": "v2.3.0",
-   "date": "2026-10-17T07:34:33Z"
+   "date": "2026-10-17T07:34:33Z",
+   "os": "android",
+   "desktop": false
   },
   "v2.3.0/Emran-2.3.0-universal.apk": {
    "id": 649867324,
    "count": 6,
    "retired": 0,
    "tag": "v2.3.0",
-   "date": "2026-10-17T07:34:33Z"
+   "date": "2026-10-17T07:34:33Z",
+   "os": "android",
+   "desktop": false
   },
   "v1.0.0/Emad_v1.0.apk": {
    "id": 427380527,
    "count": 14,
    "retired": 0,
    "tag": "v1.0.0",
-   "date": "2026-05-22T21:05:31Z"
+   "date": "2026-05-22T21:05:31Z",
+   "os": "android",
+   "desktop": false
+  },
+  "desktop/v1.1.0/Emran-1.1.0-linux.AppImage": {
+   "id": 871116063,
+   "count": 1,
+   "retired": 0,
+   "tag": "v1.1.0",
+   "date": "2026-12-12T17:45:38Z",
+   "os": "linux",
+   "desktop": true
+  },
+  "desktop/v1.1.0/Emran-1.1.0-linux.deb": {
+   "id": 871116065,
+   "count": 2,
+   "retired": 0,
+   "tag": "v1.1.0",
+   "date": "2026-12-12T17:45:38Z",
+   "os": "linux",
+   "desktop": true
+  },
+  "desktop/v1.1.0/Emran-1.1.0-windows-setup.exe": {
+   "id": 871115980,
+   "count": 2,
+   "retired": 0,
+   "tag": "v1.1.0",
+   "date": "2026-12-12T17:45:38Z",
+   "os": "windows",
+   "desktop": true
   }
  },
  "history": [
   {
    "t": "2026-12-20T12:55:41Z",
-   "real": 352,
-   "raw": 352
+   "real": {
+    "android": 352,
+    "windows": 2,
+    "linux": 3
+   },
+   "raw": {
+    "android": 352,
+    "windows": 2,
+    "linux": 3
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-20T12:55:41Z"
+ "checked": "2026-12-20T13:15:59Z"
 }

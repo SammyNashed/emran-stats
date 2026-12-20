@@ -5,9 +5,9 @@ set -e
 cd /home/sammy2026/Apps/emran-stats
 git pull -q --rebase || true
 export GH_TOKEN=$(gh auth token) NTFY_TOPIC=$(cat /mnt/ssd/firefox-build/release/.ntfy-topic 2>/dev/null || true)
-old=$(python3 -c "import json;s=json.load(open('stats.json'));print(s['raw'],s['stars'],s['checked'])")
+old=$(python3 -c "import json;s=json.load(open('stats.json'));print(s['raw_total'],s['stars'],s['checked'])")
 python3 collect.py >/dev/null
-new=$(python3 -c "import json;s=json.load(open('stats.json'));print(s['raw'],s['stars'])")
+new=$(python3 -c "import json;s=json.load(open('stats.json'));print(s['raw_total'],s['stars'])")
 age=$(( $(date +%s) - $(date -d "${old##* }" +%s) ))
 if [ "${old% *}" != "$new" ] || [ $age -gt 1800 ]; then
   git add state.json self.json stats.json

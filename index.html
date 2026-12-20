@@ -12,7 +12,7 @@
 <style>
 /* Emran's own look (emran-app.pages.dev): the dusk sky, amber accent. No external fonts or images, so it also loads in Syria. */
 :root {
-  --ink: #f6f3ea; --soft: rgba(246, 243, 234, .78); --mute: rgba(246, 243, 234, .52); --amber: #ffb74d; --green: #7bd9a2;
+  --ink: #f6f3ea; --soft: rgba(246, 243, 234, .78); --mute: rgba(246, 243, 234, .52); --amber: #ffb74d; --green: #7bd9a2; --win: #5aa0ff; --lin: #ff8a50; --and: #3ddc84;
   --glass: rgba(10, 18, 48, .55); --glass-2: rgba(255, 255, 255, .07); --line: rgba(255, 255, 255, .10);
   --r: 22px; --ease: cubic-bezier(.2, .7, .2, 1);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
@@ -45,6 +45,9 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); font-size: 15px; color: var(--soft); }
 .chip b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip svg { width: 15px; height: 15px; flex: none; }
+.keys { display: flex; gap: 14px; flex-wrap: wrap; color: var(--soft); font-size: 14px; margin: 0 2px 4px; }
+.keys span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; background: var(--c); margin-right: 7px; vertical-align: 4px; }
 .panel { padding: 20px 20px 16px; margin-bottom: 12px; }
 .panel h3 { margin: 0 0 14px; font-size: 17px; font-weight: 650; }
 .bars { display: grid; gap: 10px; }
@@ -57,6 +60,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s var(--ease) .2s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .feed { list-style: none; margin: 0; padding: 0; }
+.feed li svg { width: 17px; height: 17px; flex: none; }
 .feed li { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); }
 .feed li:first-child { border-top: 0; }
 .feed .when { margin-left: auto; color: var(--mute); font-size: 14px; white-space: nowrap; }
@@ -94,19 +98,20 @@ header { display: flex; align-items: center; justify-content: space-between; gap
     </article>
     <article class="stat glass rise d2">
       <div class="glow" style="--c: var(--green)"></div>
-      <h2>Latest version</h2>
+      <h2>Newest Android version</h2>
       <div class="big" id="latest">0</div>
       <div class="chips" id="latest-chip"></div>
     </article>
   </section>
 
   <section class="panel glass rise d2">
-    <h3>By version</h3>
+    <h3>By release</h3>
     <div class="bars" id="bars"></div>
   </section>
 
   <section class="panel glass rise d3">
     <h3>Over time</h3>
+    <div class="keys"><span style="--c: var(--win)">Windows</span><span style="--c: var(--lin)">Linux</span><span style="--c: var(--and)">Android</span></div>
     <div class="chart" id="chart"></div>
   </section>
 
@@ -116,7 +121,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   </section>
 
   <p class="note">Real GitHub download counts of every Emran APK, all versions. Nothing inside the app is tracked: Emran has no accounts, no analytics and no servers that watch you.
-    Downloads from Telegram, the Emran website and the desktop apps are not included, and the early numbers include our own testers. A withdrawn release (2.3.5) cannot be counted any more.</p>
+    Downloads from Telegram and the Emran website are not included, and the early numbers include our own testers. A withdrawn release (2.3.5) cannot be counted any more.</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -130,42 +135,49 @@ function countUp(el, to) {
     el.textContent = Math.round(from + (to - from) * (reduce ? 1 : e)); if (k < 1 && !reduce) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-const vkey = t => t.slice(1).split(".").map(Number).reduce((a, n) => a * 1000 + n, 0);
+const ICON = {
+  windows: '<svg viewBox="0 0 16 16" fill="var(--win)"><path d="M0 2.3 6.5 1.4v6.2H0zM7.3 1.3 16 0v7.6H7.3zM0 8.4h6.5v6.2L0 13.7zM7.3 8.4H16V16l-8.7-1.2z"/></svg>',
+  linux: '<svg viewBox="0 0 16 16" fill="none" stroke="var(--lin)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2.5"/><path d="M4.5 6.5 6.5 8.5 4.5 10.5M8.5 10.5h3"/></svg>',
+  android: '<svg viewBox="0 0 16 16" fill="var(--and)"><path d="M3 7.2a5 5 0 0 1 10 0zM5.6 4.9a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm4.8 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zM4.6 2.2l1.1 1.6M11.4 2.2l-1.1 1.6" stroke="var(--and)" stroke-width=".9" stroke-linecap="round"/><rect x="3" y="8" width="10" height="6" rx="1.6"/></svg>'
+};
+const NAME = { windows: "Windows", linux: "Linux", android: "Android" };
+const COL = { windows: "var(--win)", linux: "var(--lin)", android: "var(--and)" };
+const chip = (o, n) => `<span class="chip">${ICON[o]}${NAME[o]} <b>${n}</b></span>`;
 let S = null, lastKey = "";
 function bars() {
-  const tags = Object.keys(S.versions).sort((a, b) => vkey(b) - vkey(a)), max = Math.max(1, ...Object.values(S.versions));
-  $("bars").innerHTML = tags.map(t => `<div class="bar"><span class="tag">${t.slice(1)}</span><span class="track"><i data-w="${(S.versions[t] / max * 100).toFixed(1)}"></i></span><span class="n">${S.versions[t]}</span></div>`).join("");
+  const max = Math.max(1, ...S.versions.map(v => v.n));
+  $("bars").innerHTML = S.versions.map(v => `<div class="bar"><span class="tag">${v.desktop ? v.label.replace("Desktop v", "PC ") : v.tag.slice(1)}</span><span class="track"><i data-w="${(v.n / max * 100).toFixed(1)}"></i></span><span class="n">${v.n}</span></div>`).join("");
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".track i").forEach(i => i.style.width = i.dataset.w + "%")));
 }
 function chart() {
-  const el = $("chart"), pts = S.history.map(h => ({ t: +new Date(h.t), v: h.real })), now = Date.now();
-  const W = Math.max(300, Math.round(el.clientWidth || 900)), H = W < 600 ? 180 : 230, L = 38, R = 10, T = 12, B = 26;
-  const t0 = Math.min(pts[0].t, now - 3 * 86400000), t1 = now, lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
-  const pad = Math.max(2, Math.ceil((hi - lo) * .25)), a = Math.max(0, lo - pad), b = hi + pad;
-  const x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (1 - (v - a) / (b - a));
-  let d = `M${x(t0).toFixed(1)} ${y(pts[0].v).toFixed(1)}`; for (const p of pts) d += ` H${x(p.t).toFixed(1)} V${y(p.v).toFixed(1)}`; d += ` H${x(t1).toFixed(1)}`;
-  let grid = ""; for (let i = 0; i <= 3; i++) { const v = Math.round(a + (b - a) * i / 3); grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
+  const el = $("chart"), pts = S.history.map(h => ({ t: +new Date(h.t), ...h.real })), now = Date.now();
+  const W = Math.max(300, Math.round(el.clientWidth || 900)), H = W < 600 ? 190 : 240, L = 38, R = 10, T = 12, B = 26;
+  const t0 = Math.min(pts[0].t, now - 3 * 86400000), t1 = now, hi = Math.max(2, ...pts.map(p => Math.max(p.windows, p.linux, p.android)));
+  const nice = Math.ceil(hi / 4 / 5) * 5 * 4 || 4, x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (1 - v / nice);
+  const line = k => { let d = `M${x(t0).toFixed(1)} ${y(pts[0][k]).toFixed(1)}`; for (const p of pts) d += ` H${x(p.t).toFixed(1)} V${y(p[k]).toFixed(1)}`; return d + ` H${x(t1).toFixed(1)}`; };
+  let grid = ""; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`; }
   const fmt = t => new Date(t).toLocaleDateString([], { month: "short", day: "numeric" });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Downloads over time">${grid}
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Downloads over time, Windows, Linux and Android">${grid}
     <text class="ax" x="${L}" y="${H - 5}">${fmt(t0)}</text><text class="ax" x="${W - R}" y="${H - 5}" text-anchor="end">Now</text>
-    <path class="draw" d="${d}" fill="none" stroke="var(--amber)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    ${["linux", "windows", "android"].map(k => `<path class="draw" d="${line(k)}" fill="none" stroke="${COL[k]}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}</svg>`;
   el.querySelectorAll(".draw").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
 }
 function feed() {
   const h = S.history, items = [];
-  for (let i = 1; i < h.length; i++) { const n = h[i].real - h[i - 1].real; if (n > 0) items.push({ t: h[i].t, n }); }
+  for (let i = 1; i < h.length; i++) for (const o of ["windows", "linux", "android"]) { const n = h[i].real[o] - h[i - 1].real[o]; if (n > 0) items.push({ t: h[i].t, n, o }); }
   items.reverse();
-  const rows = items.slice(0, 12).map(it => `<li><span>${it.n > 1 ? it.n + "× " : ""}Emran downloaded</span><span class="when">${ago(it.t)}</span></li>`);
-  rows.push(`<li><span>${h[0].real} downloads before tracking began</span><span class="when">earlier</span></li>`);
+  const rows = items.slice(0, 12).map(it => `<li>${ICON[it.o]}<span>${it.n > 1 ? it.n + "× " : ""}Downloaded on ${NAME[it.o]}</span><span class="when">${ago(it.t)}</span></li>`);
+  const first = h[0].real, sum = first.windows + first.linux + first.android;
+  rows.push(`<li><span>${sum} downloads before tracking began</span><span class="when">earlier</span></li>`);
   $("feed").innerHTML = rows.join("");
 }
 function apply(s) {
   S = s; $("checked").textContent = "Updated " + ago(s.checked);
-  const key = s.real + "|" + s.history.length + "|" + s.stars; if (key === lastKey) return; lastKey = key;
-  const tags = Object.keys(s.versions).sort((a, b) => vkey(b) - vkey(a)), top = tags[0];
-  countUp($("total"), s.real); countUp($("latest"), s.versions[top] || 0);
-  $("chips").innerHTML = `<span class="chip">★ <b>${s.stars}</b> stars</span><span class="chip"><b>${tags.length}</b> versions</span>`;
-  $("latest-chip").innerHTML = `<span class="chip">Emran <b>${top.slice(1)}</b></span>`;
+  const key = JSON.stringify(s.real) + "|" + s.history.length + "|" + s.stars; if (key === lastKey) return; lastKey = key;
+  const newest = s.versions.find(v => !v.desktop);
+  countUp($("total"), s.total); countUp($("latest"), newest ? newest.n : 0);
+  $("chips").innerHTML = chip("windows", s.real.windows) + chip("linux", s.real.linux) + chip("android", s.real.android);
+  $("latest-chip").innerHTML = `<span class="chip">Emran <b>${newest ? newest.tag.slice(1) : ""}</b></span><span class="chip">★ <b>${s.stars}</b> stars</span>`;
   bars(); chart(); feed();
 }
 const LIVE = "https://api.github.com/repos/SammyNashed/emran-stats/contents/stats.json?ref=data&";
