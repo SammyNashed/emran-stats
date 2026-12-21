@@ -98,6 +98,15 @@
    "date": "2026-12-12T17:45:38Z",
    "os": "windows",
    "desktop": true
+  },
+  "v2.3.8/Emran-2.3.8-fdroid.apk": {
+   "id": 913174047,
+   "count": 0,
+   "retired": 0,
+   "tag": "v2.3.8",
+   "date": "2026-12-21T00:17:40Z",
+   "os": "android",
+   "desktop": false
   }
  },
  "history": [
@@ -129,5 +138,5 @@
   }
  ],
  "uploads": [],
- "checked": "2026-12-20T23:52:09Z"
+ "checked": "2026-12-21T00:22:20Z"
 }
