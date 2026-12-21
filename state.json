@@ -2,7 +2,7 @@
  "files": {
   "v2.3.7/Emran-2.3.7-fdroid.apk": {
    "id": 865560703,
-   "count": 51,
+   "count": 52,
    "retired": 0,
    "tag": "v2.3.7",
    "date": "2026-12-11T13:40:40Z",
@@ -101,7 +101,7 @@
   },
   "v2.3.8/Emran-2.3.8-fdroid.apk": {
    "id": 913174047,
-   "count": 1,
+   "count": 3,
    "retired": 0,
    "tag": "v2.3.8",
    "date": "2026-12-21T00:17:40Z",
@@ -148,8 +148,21 @@
     "linux": 3,
     "android": 354
    }
+  },
+  {
+   "t": "2026-12-21T01:33:06Z",
+   "real": {
+    "windows": 2,
+    "linux": 3,
+    "android": 357
+   },
+   "raw": {
+    "windows": 2,
+    "linux": 3,
+    "android": 357
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-21T01:07:51Z"
+ "checked": "2026-12-21T01:33:06Z"
 }
