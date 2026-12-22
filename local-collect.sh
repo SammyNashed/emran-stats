@@ -3,6 +3,8 @@
 # stats.json to branch `data` via the API so the page never waits for a Pages rebuild.
 set -e
 cd /home/sammy2026/Apps/emran-stats
+# A full disk can leave these empty (2026-12-22): take the last committed copy back.
+[ -s state.json ] && [ -s stats.json ] || git checkout -q -- state.json stats.json
 git pull -q --rebase || true
 export GH_TOKEN=$(gh auth token) NTFY_TOPIC=$(cat /mnt/ssd/firefox-build/release/.ntfy-topic 2>/dev/null || true)
 old=$(python3 -c "import json;s=json.load(open('stats.json'));print(s['raw_total'],s['stars'],s['checked'])")
