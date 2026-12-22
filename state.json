@@ -107,6 +107,33 @@
    "date": "2026-12-21T00:17:40Z",
    "os": "android",
    "desktop": false
+  },
+  "desktop/v1.2.1/Emran-1.2.1-linux.AppImage": {
+   "id": 922938599,
+   "count": 0,
+   "retired": 0,
+   "tag": "v1.2.1",
+   "date": "2026-12-22T17:27:12Z",
+   "os": "linux",
+   "desktop": true
+  },
+  "desktop/v1.2.1/Emran-1.2.1-linux.deb": {
+   "id": 922938604,
+   "count": 0,
+   "retired": 0,
+   "tag": "v1.2.1",
+   "date": "2026-12-22T17:27:12Z",
+   "os": "linux",
+   "desktop": true
+  },
+  "desktop/v1.2.1/Emran-1.2.1-windows-setup.exe": {
+   "id": 922938600,
+   "count": 0,
+   "retired": 0,
+   "tag": "v1.2.1",
+   "date": "2026-12-22T17:27:12Z",
+   "os": "windows",
+   "desktop": true
   }
  },
  "history": [
@@ -242,5 +269,5 @@
   }
  ],
  "uploads": [],
- "checked": "2026-12-22T17:00:25Z"
+ "checked": "2026-12-22T17:31:35Z"
 }
