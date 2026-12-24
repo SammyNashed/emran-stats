@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-24T23:07:09Z",
+ "checked": "2026-12-24T23:22:18Z",
  "real": {
   "windows": 3,
   "linux": 5,
-  "android": 385
+  "android": 387
  },
- "total": 393,
+ "total": 395,
  "raw": {
   "windows": 3,
   "linux": 5,
-  "android": 385
+  "android": 387
  },
- "raw_total": 393,
+ "raw_total": 395,
  "self": {
   "windows": 0,
   "linux": 0,
@@ -21,7 +21,7 @@
  "versions": [
   {
    "label": "v2.3.8",
-   "n": 30,
+   "n": 32,
    "desktop": false,
    "tag": "v2.3.8"
   },
@@ -333,6 +333,19 @@
     "windows": 3,
     "linux": 5,
     "android": 385
+   }
+  },
+  {
+   "t": "2026-12-24T23:22:18Z",
+   "real": {
+    "windows": 3,
+    "linux": 5,
+    "android": 387
+   },
+   "raw": {
+    "windows": 3,
+    "linux": 5,
+    "android": 387
    }
   }
  ],
