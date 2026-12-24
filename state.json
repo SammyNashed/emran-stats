@@ -20,7 +20,7 @@
   },
   "v2.3.4/Emran-2.3.4-fdroid.apk": {
    "id": 724958212,
-   "count": 143,
+   "count": 144,
    "retired": 0,
    "tag": "v2.3.4",
    "date": "2026-11-08T19:28:20Z",
@@ -344,8 +344,21 @@
     "linux": 5,
     "android": 381
    }
+  },
+  {
+   "t": "2026-12-24T07:15:59Z",
+   "real": {
+    "windows": 3,
+    "linux": 5,
+    "android": 382
+   },
+   "raw": {
+    "windows": 3,
+    "linux": 5,
+    "android": 382
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-24T05:40:08Z"
+ "checked": "2026-12-24T07:15:59Z"
 }
