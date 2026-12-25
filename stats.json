@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T13:45:27Z",
+ "checked": "2026-12-25T13:55:30Z",
  "real": {
   "windows": 3,
   "linux": 5,
@@ -17,7 +17,7 @@
   "linux": 0,
   "android": 0
  },
- "stars": 7,
+ "stars": 6,
  "versions": [
   {
    "label": "v2.3.8",
