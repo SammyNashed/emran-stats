@@ -50,6 +50,6 @@ json.dump({"checked": now, "real": real, "total": total, "raw": raw, "raw_total"
            "versions": versions, "history": state["history"], "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
 topic = os.environ.get("NTFY_TOPIC")        # phone ping only when a REAL number goes up
 if topic and prev is not None and total > sum(prev.values()):
-    try: urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + topic, data=f"Emran: {total - sum(prev.values())} new download(s), {total} total".encode(), headers={"Title": "Emran stats"}), timeout=15)
+    try: urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + topic, data=f"Emran: {total - sum(prev.values())} new download(s), {total} total".encode(), headers={"Title": "Emran stats", "Priority": "4"}), timeout=15)
     except Exception: pass
 print("real", real, "stars", repo_info["stargazers_count"])
