@@ -101,7 +101,7 @@
   },
   "v2.3.8/Emran-2.3.8-fdroid.apk": {
    "id": 913174047,
-   "count": 68,
+   "count": 70,
    "retired": 0,
    "tag": "v2.3.8",
    "date": "2026-12-21T00:17:40Z",
@@ -721,8 +721,21 @@
     "linux": 5,
     "android": 428
    }
+  },
+  {
+   "t": "2026-12-30T08:34:25Z",
+   "real": {
+    "windows": 3,
+    "linux": 5,
+    "android": 430
+   },
+   "raw": {
+    "windows": 3,
+    "linux": 5,
+    "android": 430
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-30T08:19:16Z"
+ "checked": "2026-12-30T08:34:25Z"
 }
